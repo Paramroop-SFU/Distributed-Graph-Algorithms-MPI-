@@ -1,0 +1,25 @@
+# Distributed Graph Algorithms (MPI) 🌐
+
+A high-performance C++ library for distributed graph processing using the **Message Passing Interface (MPI)**. This project focuses on scaling complex graph algorithms—specifically **PageRank** and **Triangle Counting**—across multiple compute nodes.
+
+## 🌟 Features
+
+* **Distributed Triangle Counting:** Efficiently identifies and counts cycles of length three across partitioned graph data.
+* **Push-Based PageRank:** A distributed implementation of the PageRank algorithm with support for both `float` and `int64_t` (fixed-point) precision.
+* **Load-Balanced Edge Decomposition:** Implements a sophisticated partitioning strategy that distributes work based on **edge count** rather than vertex count, preventing bottlenecks in power-law graphs.
+* **Custom MPI Synchronization:** Features a robust `BarrierAndSync` mechanism to coordinate vertex score updates and ensure consistency between iterations.
+* **Rank-Level Analytics:** Detailed output reporting the number of edges processed, local computation time, and communication overhead for every MPI rank.
+
+---
+
+## 📂 Project Structure
+
+```text
+DISTRIBUTED_GRAPH/
+├── core/
+│   ├── graph.h              # Binary graph loader and vertex structures
+│   ├── utils.h              # Performance timers and precision macros
+│   └── cxxopts.h            # Command-line option parser
+├── triangle_counting_mpi.cpp # Distributed Triangle Counting logic
+├── page_rank_mpi.cpp         # Distributed Push-based PageRank
+└── Makefile                 # MPI-specific build configuration
